@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "Medical Record GraphQL Microservices",
+    "description": "Postman Collection untuk sistem Rekam Medis berbasis Microservices dengan GraphQL Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/graphql" },
+    { "key": "token", "value": "" },
+    { "key": "doctor_id", "value": "1" },
+    { "key": "patient_id", "value": "1" },
+    { "key": "record_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Authentication (GraphQL)",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { login(email: \\\"rina@example.com\\\", password: \\\"pass123\\\") }\"\n}"
+            },
+            "url": { "raw": "{{base_url}}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctor Management (GraphQL)",
+      "item": [
+        {
+          "name": "Create Doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { createDoctor(name: \\\"Dr. Rina\\\", specialty: \\\"Dokter Umum\\\", phone: \\\"081234567890\\\") { id name specialty phone } }\"\n}"
+            },
+            "url": { "raw": "{{base_url}}" }
+          }
+        },
+        {
+          "name": "List Doctors",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"query\": \"query { doctors { id name specialty phone } }\" }"
+            },
+            "url": { "raw": "{{base_url}}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medical Records (GraphQL)",
+      "item": [
+        {
+          "name": "Create Medical Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { createRecord(input: { patient_id: {{patient_id}}, doctor_id: {{doctor_id}}, visit_time: \\\"2026-01-08T10:00:00\\\", notes: \\\"Konsultasi awal\\\" }) { id visit_time notes } }\"\n}"
+            },
+            "url": { "raw": "{{base_url}}" }
+          }
+        },
+        {
+          "name": "Get Records by Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"query\": \"query { records(patient_id: {{patient_id}}) { id visit_time notes doctor_id } }\" }"
+            },
+            "url": { "raw": "{{base_url}}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Record Subresources (GraphQL)",
+      "item": [
+        {
+          "name": "Add Diagnosis",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"query\": \"mutation { addDiagnosis(record_id: {{record_id}}, description: \\\"Common Cold\\\") { id description } }\" }"
+            },
+            "url": { "raw": "{{base_url}}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check (REST)",
+      "item": [
+        {
+          "name": "Gateway Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Auth Service Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8001/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8001",
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

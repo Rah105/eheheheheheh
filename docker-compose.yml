@@ -1,0 +1,33 @@
+services:
+  auth_db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: auth
+      POSTGRES_PASSWORD: auth
+    volumes:
+      - auth_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auth"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build: ./auth-service
+    depends_on:
+      auth_db:
+        condition: service_healthy
+    # ❌ JANGAN EXPOSE KE HOST
+    expose:
+      - "8000"
+
+  api-gateway:
+    build: ./api-gateway
+    depends_on:
+      - auth-service
+    ports:
+      - "8000:8000"
+
+volumes:
+  auth_db_data:

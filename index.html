@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rekam Medis Digital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --secondary: #22c55e;
+      --bg: #020617;
+      --card: rgba(255,255,255,0.08);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #020617, #0f172a);
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    .hidden { display: none; }
+
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-card {
+      width: 360px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .login-card h2 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), #38bdf8);
+      color: #fff;
+    }
+
+    header {
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    main {
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table th, table td {
+      padding: 12px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media(max-width:900px){
+      main{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-container">
+  <div class="login-card">
+    <h2>🩺 Login Dokter</h2>
+    <p>Sistem Rekam Medis Digital</p>
+
+    <input id="username" placeholder="Username dokter">
+    <input id="password" type="password" placeholder="Password">
+
+    <button id="btnLogin">Masuk</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appPage" class="hidden">
+
+<header>
+  <div>
+    <strong id="dokterNama"></strong><br>
+    <span id="dokterRole" style="font-size:12px;color:#94a3b8"></span>
+  </div>
+  <button onclick="logout()" style="width:auto;padding:8px 16px;">Logout</button>
+</header>
+
+<main>
+  <div class="card">
+    <h3>Input Rekam Medis</h3>
+
+    <input id="nama" placeholder="Nama Pasien">
+    <input id="umur" type="number" placeholder="Umur">
+    <textarea id="diagnosis" placeholder="Diagnosis"></textarea>
+    <textarea id="tindakan" placeholder="Tindakan / Resep"></textarea>
+
+    <button onclick="simpanData()">Simpan</button>
+  </div>
+
+  <div class="card">
+    <h3>Data Rekam Medis</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Umur</th>
+          <th>Diagnosis</th>
+          <th>Tindakan</th>
+        </tr>
+      </thead>
+      <tbody id="dataTable"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>© 2026 Rekam Medis Digital</footer>
+</div>
+
+<script>
+  const API_URL = "http://localhost:5000/medical-records";
+
+  const doctors = [
+    { username: "dr.andre", password: "12345", nama: "Dr. Andre", role: "Dokter Umum" },
+    { username: "dr.sinta", password: "12345", nama: "Dr. Sinta", role: "Dokter Umum" },
+    { username: "dr.gilang", password: "12345", nama: "Dr. Gilang", role: "Dokter Gigi" }
+  ];
+
+  document.getElementById("btnLogin").addEventListener("click", login);
+
+  function login() {
+    const u = document.getElementById("username").value;
+    const p = document.getElementById("password").value;
+
+    const doctor = doctors.find(d => d.username === u && d.password === p);
+
+    if (!doctor) {
+      alert("Username atau password salah");
+      return;
+    }
+
+    localStorage.setItem("doctor", JSON.stringify(doctor));
+    showApp();
+  }
+
+  function logout() {
+    localStorage.removeItem("doctor");
+    location.reload();
+  }
+
+  function showApp() {
+    const doctor = JSON.parse(localStorage.getItem("doctor"));
+    if (!doctor) return;
+
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("appPage").classList.remove("hidden");
+
+    dokterNama.innerText = doctor.nama;
+    dokterRole.innerText = doctor.role;
+
+    loadData();
+  }
+
+  async function simpanData() {
+    const data = {
+      nama: nama.value,
+      umur: umur.value,
+      diagnosis: diagnosis.value,
+      tindakan: tindakan.value
+    };
+
+    await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    loadData();
+  }
+
+  async function loadData() {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+
+    dataTable.innerHTML = "";
+    data.forEach(d => {
+      dataTable.innerHTML += `
+        <tr>
+          <td>${d.nama}</td>
+          <td>${d.umur}</td>
+          <td>${d.diagnosis}</td>
+          <td>${d.tindakan}</td>
+        </tr>`;
+    });
+  }
+
+  if (localStorage.getItem("doctor")) showApp();
+</script>
+
+</body>
+</html>
