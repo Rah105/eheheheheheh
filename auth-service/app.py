@@ -8,23 +8,38 @@ import os
 from db import Base, engine, SessionLocal
 from models import User
 
-# =====================
-# APP SETUP
-# =====================
 app = Flask(__name__)
 CORS(app)
 
 SECRET_KEY = os.getenv("SECRET_KEY", "supersecret")
 
-# =====================
-# INIT DB
-# =====================
-with engine.begin():
-    Base.metadata.create_all(bind=engine)
+def init_database():
+    with engine.begin():
+        Base.metadata.create_all(bind=engine)
+    
+    with SessionLocal() as db:
+        admin = db.query(User).filter_by(username="admin").first()
+        if not admin:
+            admin = User(
+                username="admin",
+                password_hash=generate_password_hash("admin123"),
+                role="admin"
+            )
+            db.add(admin)
+            db.commit()
+        
+        doctor = db.query(User).filter_by(username="dr.andre").first()
+        if not doctor:
+            doctor = User(
+                username="dr.andre",
+                password_hash=generate_password_hash("12345"),
+                role="dokter"
+            )
+            db.add(doctor)
+            db.commit()
 
-# =====================
-# JWT HELPER
-# =====================
+init_database()
+
 def create_token(user):
     payload = {
         "sub": user.id,
@@ -35,16 +50,17 @@ def create_token(user):
     }
     return jwt.encode(payload, SECRET_KEY, algorithm="HS256")
 
-# =====================
-# REGISTER
-# =====================
 @app.post("/register")
 def register():
     data = request.get_json() or {}
 
     required = ["username", "password", "role"]
     if any(k not in data or not data[k] for k in required):
-        return jsonify({"error": "Missing fields"}), 400
+        return jsonify({"error": "Missing fields: username, password, role"}), 400
+
+    valid_roles = ["admin", "dokter"]
+    if data["role"] not in valid_roles:
+        return jsonify({"error": "Invalid role"}), 400
 
     with SessionLocal() as db:
         if db.query(User).filter_by(username=data["username"]).first():
@@ -64,9 +80,6 @@ def register():
             "role": user.role
         }), 201
 
-# =====================
-# LOGIN (INI YANG DIPAKAI GRAPHQL)
-# =====================
 @app.post("/login")
 def login():
     data = request.get_json() or {}
@@ -75,30 +88,72 @@ def login():
     password = data.get("password")
 
     if not username or not password:
-        return jsonify({"error": "Invalid payload"}), 400
+        return jsonify({"error": "Username and password required"}), 400
 
     with SessionLocal() as db:
         user = db.query(User).filter_by(username=username).first()
 
         if not user or not check_password_hash(user.password_hash, password):
-            return jsonify({"error": "Invalid credentials"}), 401
+            return jsonify({"error": "Invalid username or password"}), 401
 
         token = create_token(user)
 
         return jsonify({
             "token": token,
-            "role": user.role
+            "role": user.role,
+            "username": user.username
         }), 200
 
-# =====================
-# HEALTHCHECK
-# =====================
+@app.get("/users")
+def get_users():
+    with SessionLocal() as db:
+        users = db.query(User).all()
+        return jsonify([
+            {
+                "id": u.id,
+                "username": u.username,
+                "role": u.role
+            } for u in users
+        ]), 200
+
+@app.delete("/users/<int:user_id>")
+def delete_user(user_id):
+    with SessionLocal() as db:
+        user = db.query(User).filter_by(id=user_id).first()
+        if not user:
+            return jsonify({"error": "User not found"}), 404
+        
+        if user.username == "admin":
+            return jsonify({"error": "Cannot delete default admin"}), 400
+        
+        db.delete(user)
+        db.commit()
+        return jsonify({"message": "User deleted successfully"}), 200
+
+@app.put("/users/<int:user_id>/password")
+def update_password(user_id):
+    data = request.get_json() or {}
+    
+    password = data.get("password")
+    if not password:
+        return jsonify({"error": "Password required"}), 400
+    
+    if len(password) < 5:
+        return jsonify({"error": "Password must be at least 5 characters"}), 400
+    
+    with SessionLocal() as db:
+        user = db.query(User).filter_by(id=user_id).first()
+        if not user:
+            return jsonify({"error": "User not found"}), 404
+        
+        user.password_hash = generate_password_hash(password)
+        db.commit()
+        
+        return jsonify({"message": "Password updated successfully"}), 200
+
 @app.get("/health")
 def health():
     return {"status": "ok"}, 200
 
-# =====================
-# RUN
-# =====================
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000)

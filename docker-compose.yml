@@ -8,26 +8,66 @@ services:
     volumes:
       - auth_db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U auth"]
+      test: ["CMD-SHELL", "pg_isready -U auth -d auth_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  medical_db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: medical_db
+      POSTGRES_USER: medical
+      POSTGRES_PASSWORD: medical
+    volumes:
+      - medical_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medical -d medical_db"]
       interval: 5s
       timeout: 5s
       retries: 5
 
   auth-service:
     build: ./auth-service
+    environment:
+      - AUTH_DB_HOST=auth_db
+      - AUTH_DB_PORT=5432
+      - AUTH_DB_NAME=auth_db
+      - AUTH_DB_USER=auth
+      - AUTH_DB_PASSWORD=auth
+      - SECRET_KEY=my-super-secret-key-2024
     depends_on:
       auth_db:
         condition: service_healthy
-    # ❌ JANGAN EXPOSE KE HOST
+    expose:
+      - "8000"
+
+  medical-record-service:
+    build: ./medical-record-service
+    environment:
+      - MR_DB_HOST=medical_db
+      - MR_DB_PORT=5432
+      - MR_DB_NAME=medical_db
+      - MR_DB_USER=medical
+      - MR_DB_PASSWORD=medical
+      - SECRET_KEY=my-super-secret-key-2024
+    depends_on:
+      medical_db:
+        condition: service_healthy
     expose:
       - "8000"
 
   api-gateway:
     build: ./api-gateway
+    environment:
+      - AUTH_SERVICE_URL=http://auth-service:8000
+      - MEDICAL_SERVICE_URL=http://medical-record-service:8000
     depends_on:
       - auth-service
+      - medical-record-service
     ports:
-      - "8000:8000"
+      - "5000:8000"
 
 volumes:
   auth_db_data:
+  medical_db_data:

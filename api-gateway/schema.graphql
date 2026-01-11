@@ -1,12 +1,31 @@
 type LoginResponse {
   token: String!
   role: String!
+  username: String!
+}
+
+type RegisterResponse {
+  id: Int!
+  username: String!
+  role: String!
+}
+
+type User {
+  id: Int!
+  username: String!
+  role: String!
+}
+
+type DeleteResponse {
+  message: String!
 }
 
 type Query {
-  _empty: String
+  users: [User!]!
 }
 
 type Mutation {
   login(username: String!, password: String!): LoginResponse!
+  register(username: String!, password: String!, role: String!): RegisterResponse!
+  deleteUser(id: Int!): DeleteResponse!
 }

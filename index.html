@@ -4,105 +4,395 @@
   <meta charset="UTF-8" />
   <title>Rekam Medis Digital</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <style>
     :root {
-      --primary: #0ea5e9;
-      --secondary: #22c55e;
-      --bg: #020617;
-      --card: rgba(255,255,255,0.08);
-      --text: #e5e7eb;
-      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --secondary: #10b981;
+      --secondary-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --warning: #f59e0b;
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-input: #334155;
+      --border: #475569;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.2);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -4px rgba(0,0,0,0.2);
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
     }
 
     body {
-      background: linear-gradient(135deg, #020617, #0f172a);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-dark);
       min-height: 100vh;
       color: var(--text);
+      line-height: 1.5;
     }
 
-    .hidden { display: none; }
+    .hidden {
+      display: none !important;
+    }
 
     .login-container {
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
     }
 
     .login-card {
-      width: 360px;
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      border-radius: 18px;
-      padding: 28px;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-
-    .login-card h2 {
-      text-align: center;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .login-card p {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    input, textarea {
       width: 100%;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 10px;
-      padding: 10px 12px;
+      max-width: 400px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .login-icon i {
+      width: 32px;
+      height: 32px;
+      color: white;
+    }
+
+    .login-header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .login-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 12px 12px 42px;
       color: var(--text);
-      margin-bottom: 14px;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    textarea {
+      padding-left: 12px;
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    select {
+      padding-left: 42px;
+      cursor: pointer;
+    }
+
+    select option {
+      background: var(--bg-card);
     }
 
     button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
-      padding: 12px;
-      border-radius: 12px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
       border: none;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--primary), #38bdf8);
-      color: #fff;
+      transition: all 0.2s;
+      background: var(--primary);
+      color: white;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button i {
+      width: 18px;
+      height: 18px;
+    }
+
+    button.secondary {
+      background: var(--secondary);
+    }
+
+    button.secondary:hover {
+      background: var(--secondary-hover);
+    }
+
+    button.danger {
+      background: var(--danger);
+    }
+
+    button.danger:hover {
+      background: var(--danger-hover);
+    }
+
+    button.warning {
+      background: var(--warning);
+      color: #000;
+    }
+
+    button.outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    button.outline:hover {
+      background: var(--bg-input);
+    }
+
+    button.sm {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    button.sm i {
+      width: 14px;
+      height: 14px;
     }
 
     header {
-      padding: 20px 32px;
+      background: var(--bg-card);
+      padding: 16px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-logo i {
+      width: 22px;
+      height: 22px;
+      color: white;
+    }
+
+    .header-info h2 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .header-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: var(--primary);
+    }
+
+    .badge.admin {
+      background: var(--warning);
+      color: #000;
+    }
+
+    .badge i {
+      width: 12px;
+      height: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 16px 32px 0;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+      padding: 12px 20px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+      width: auto;
+      gap: 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .tab:hover {
+      background: var(--bg-input);
+      transform: none;
+    }
+
+    .tab.active {
+      background: var(--bg-dark);
+      color: var(--text);
+      border-bottom: 2px solid var(--primary);
     }
 
     main {
       padding: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .grid {
       display: grid;
       grid-template-columns: 1fr 2fr;
       gap: 24px;
     }
 
+    .grid.single {
+      grid-template-columns: 1fr;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
     .card {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      border-radius: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
       padding: 24px;
-      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-input);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-header-icon i {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+    }
+
+    .card-header h3 {
+      font-size: 16px;
+      font-weight: 600;
     }
 
     table {
@@ -110,160 +400,1119 @@
       border-collapse: collapse;
     }
 
-    table th, table td {
-      padding: 12px;
-      font-size: 13px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+    table th {
       text-align: left;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--bg-input);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+
+    table th:first-child {
+      border-radius: var(--radius-sm) 0 0 0;
+    }
+
+    table th:last-child {
+      border-radius: 0 var(--radius-sm) 0 0;
+    }
+
+    table td {
+      padding: 14px 16px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table tr:hover td {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state i {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .empty-state p {
+      font-size: 14px;
     }
 
     footer {
       text-align: center;
-      padding: 16px;
+      padding: 24px;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
     }
 
-    @media(max-width:900px){
-      main{grid-template-columns:1fr}
+    .alert {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .alert i {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .alert.success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+    }
+
+    .alert.error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 24px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--danger);
+    }
+
+    .modal-close i {
+      width: 18px;
+      height: 18px;
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+    }
+
+    .credentials {
+      background: var(--bg-input);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-top: 24px;
+    }
+
+    .credentials h4 {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .credentials p {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .credentials code {
+      background: var(--bg-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      header {
+        padding: 12px 16px;
+      }
+      
+      main {
+        padding: 16px;
+      }
+      
+      .header-info h2 {
+        font-size: 14px;
+      }
+
+      .tabs {
+        padding: 16px 16px 0;
+        overflow-x: auto;
+      }
     }
   </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginPage" class="login-container">
   <div class="login-card">
-    <h2>🩺 Login Dokter</h2>
-    <p>Sistem Rekam Medis Digital</p>
+    <div class="login-header">
+      <div class="login-icon">
+        <i data-lucide="heart-pulse"></i>
+      </div>
+      <h1>Rekam Medis Digital</h1>
+      <p>Silakan masuk untuk melanjutkan</p>
+    </div>
 
-    <input id="username" placeholder="Username dokter">
-    <input id="password" type="password" placeholder="Password">
+    <div id="loginAlert"></div>
 
-    <button id="btnLogin">Masuk</button>
+    <div class="form-group">
+      <label>Username</label>
+      <div class="input-wrapper">
+        <i data-lucide="user"></i>
+        <input id="username" type="text" placeholder="Masukkan username">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrapper">
+        <i data-lucide="lock"></i>
+        <input id="password" type="password" placeholder="Masukkan password">
+      </div>
+    </div>
+
+    <button id="btnLogin" type="button">
+      <i data-lucide="log-in"></i>
+      Masuk
+    </button>
+
+    <div class="credentials">
+      <h4>Default Credentials</h4>
+      <p>Admin: <code>admin</code> / <code>admin123</code></p>
+      <p>Dokter: <code>dr.andre</code> / <code>12345</code></p>
+    </div>
   </div>
 </div>
 
-<!-- APP -->
 <div id="appPage" class="hidden">
+  <header>
+    <div class="header-left">
+      <div class="header-logo">
+        <i data-lucide="heart-pulse"></i>
+      </div>
+      <div class="header-info">
+        <h2 id="dokterNama"></h2>
+        <p id="dokterRole"></p>
+      </div>
+      <span class="badge" id="roleBadge">
+        <i data-lucide="stethoscope"></i>
+        Dokter
+      </span>
+    </div>
+    <div class="header-actions">
+      <button onclick="logout()" class="danger sm">
+        <i data-lucide="log-out"></i>
+        Keluar
+      </button>
+    </div>
+  </header>
 
-<header>
-  <div>
-    <strong id="dokterNama"></strong><br>
-    <span id="dokterRole" style="font-size:12px;color:#94a3b8"></span>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('patients')">
+      <i data-lucide="users"></i>
+      Data Pasien
+    </button>
+    <button class="tab" onclick="switchTab('records')">
+      <i data-lucide="clipboard-list"></i>
+      Rekam Medis
+    </button>
   </div>
-  <button onclick="logout()" style="width:auto;padding:8px 16px;">Logout</button>
-</header>
 
-<main>
-  <div class="card">
-    <h3>Input Rekam Medis</h3>
+  <main>
+    <div id="patientsTab">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-header-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3>Data Pasien</h3>
+          </div>
+          <button onclick="openPatientModal()" class="secondary sm">
+            <i data-lucide="user-plus"></i>
+            Tambah Pasien
+          </button>
+        </div>
 
-    <input id="nama" placeholder="Nama Pasien">
-    <input id="umur" type="number" placeholder="Umur">
-    <textarea id="diagnosis" placeholder="Diagnosis"></textarea>
-    <textarea id="tindakan" placeholder="Tindakan / Resep"></textarea>
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Umur</th>
+              <th>Gender</th>
+              <th>Telepon</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="patientTable"></tbody>
+        </table>
+      </div>
+    </div>
 
-    <button onclick="simpanData()">Simpan</button>
+    <div id="recordsTab" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-header-icon">
+                <i data-lucide="file-plus"></i>
+              </div>
+              <h3>Input Rekam Medis</h3>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Pasien</label>
+            <div class="input-wrapper">
+              <i data-lucide="user"></i>
+              <select id="patientSelect">
+                <option value="">-- Pilih Pasien --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Diagnosis</label>
+            <textarea id="diagnosis" placeholder="Masukkan diagnosis"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Tindakan / Resep</label>
+            <textarea id="tindakan" placeholder="Masukkan tindakan atau resep"></textarea>
+          </div>
+
+          <button onclick="simpanData()" class="secondary">
+            <i data-lucide="save"></i>
+            Simpan Data
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-header-icon">
+                <i data-lucide="clipboard-list"></i>
+              </div>
+              <h3>Data Rekam Medis</h3>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Pasien</th>
+                <th>Tanggal</th>
+                <th>Diagnosis</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="dataTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Rekam Medis Digital &copy; 2026</p>
+  </footer>
+</div>
+
+<div id="adminPage" class="hidden">
+  <header>
+    <div class="header-left">
+      <div class="header-logo">
+        <i data-lucide="shield"></i>
+      </div>
+      <div class="header-info">
+        <h2 id="adminNama"></h2>
+        <p>Administrator</p>
+      </div>
+      <span class="badge admin">
+        <i data-lucide="crown"></i>
+        Admin
+      </span>
+    </div>
+    <div class="header-actions">
+      <button onclick="logout()" class="danger sm">
+        <i data-lucide="log-out"></i>
+        Keluar
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid single">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-header-icon">
+              <i data-lucide="user-plus"></i>
+            </div>
+            <h3>Tambah User Baru</h3>
+          </div>
+        </div>
+
+        <div id="registerAlert"></div>
+
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-wrapper">
+            <i data-lucide="user"></i>
+            <input id="regUsername" type="text" placeholder="Masukkan username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i data-lucide="lock"></i>
+            <input id="regPassword" type="password" placeholder="Masukkan password">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Role</label>
+          <div class="input-wrapper">
+            <i data-lucide="briefcase"></i>
+            <select id="regRole">
+              <option value="dokter">Dokter</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="registerUser()" class="secondary">
+          <i data-lucide="user-plus"></i>
+          Tambah User
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-header-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3>Daftar User</h3>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="userTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Rekam Medis Digital - Admin Panel &copy; 2026</p>
+  </footer>
+</div>
+
+<div id="passwordModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Ubah Password</h3>
+      <button class="modal-close" onclick="closePasswordModal()">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div id="passwordAlert"></div>
+
+    <div class="form-group">
+      <label>User: <strong id="modalUsername"></strong></label>
+    </div>
+
+    <div class="form-group">
+      <label>Password Baru</label>
+      <div class="input-wrapper">
+        <i data-lucide="lock"></i>
+        <input id="newPassword" type="password" placeholder="Masukkan password baru">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Konfirmasi Password</label>
+      <div class="input-wrapper">
+        <i data-lucide="lock"></i>
+        <input id="confirmPassword" type="password" placeholder="Konfirmasi password baru">
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button onclick="closePasswordModal()" class="outline">Batal</button>
+      <button onclick="updatePassword()" class="warning">
+        <i data-lucide="key"></i>
+        Ubah Password
+      </button>
+    </div>
   </div>
+</div>
 
-  <div class="card">
-    <h3>Data Rekam Medis</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Nama</th>
-          <th>Umur</th>
-          <th>Diagnosis</th>
-          <th>Tindakan</th>
-        </tr>
-      </thead>
-      <tbody id="dataTable"></tbody>
-    </table>
+<div id="patientModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="patientModalTitle">Tambah Pasien</h3>
+      <button class="modal-close" onclick="closePatientModal()">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div id="patientAlert"></div>
+
+    <div class="form-group">
+      <label>Nama Pasien</label>
+      <div class="input-wrapper">
+        <i data-lucide="user"></i>
+        <input id="patientName" type="text" placeholder="Masukkan nama pasien">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Tanggal Lahir</label>
+      <div class="input-wrapper">
+        <i data-lucide="calendar"></i>
+        <input id="patientDob" type="date" style="padding-left: 42px;">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Gender</label>
+      <div class="input-wrapper">
+        <i data-lucide="user-check"></i>
+        <select id="patientGender">
+          <option value="">-- Pilih Gender --</option>
+          <option value="Laki-laki">Laki-laki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Telepon</label>
+      <div class="input-wrapper">
+        <i data-lucide="phone"></i>
+        <input id="patientPhone" type="text" placeholder="Contoh: 081234567890">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Alamat</label>
+      <textarea id="patientAddress" placeholder="Masukkan alamat lengkap"></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button onclick="closePatientModal()" class="outline">Batal</button>
+      <button onclick="savePatient()" class="secondary">
+        <i data-lucide="save"></i>
+        Simpan
+      </button>
+    </div>
   </div>
-</main>
-
-<footer>© 2026 Rekam Medis Digital</footer>
 </div>
 
 <script>
-  const API_URL = "http://localhost:5000/medical-records";
+const API_URL = "http://localhost:5000";
+let selectedUserId = null;
+let selectedPatientId = null;
+let authToken = null;
 
-  const doctors = [
-    { username: "dr.andre", password: "12345", nama: "Dr. Andre", role: "Dokter Umum" },
-    { username: "dr.sinta", password: "12345", nama: "Dr. Sinta", role: "Dokter Umum" },
-    { username: "dr.gilang", password: "12345", nama: "Dr. Gilang", role: "Dokter Gigi" }
-  ];
+document.addEventListener("DOMContentLoaded", function() {
+  lucide.createIcons();
+  
+  document.getElementById("btnLogin").addEventListener("click", function(e) {
+    e.preventDefault();
+    login();
+  });
 
-  document.getElementById("btnLogin").addEventListener("click", login);
+  document.getElementById("password").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") login();
+  });
 
-  function login() {
-    const u = document.getElementById("username").value;
-    const p = document.getElementById("password").value;
+  const session = localStorage.getItem("session");
+  if (session) {
+    const data = JSON.parse(session);
+    authToken = data.token;
+    showAppByRole(data);
+  }
+});
 
-    const doctor = doctors.find(d => d.username === u && d.password === p);
+async function login() {
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
 
-    if (!doctor) {
-      alert("Username atau password salah");
+  if (!username || !password) {
+    showAlert("loginAlert", "Username dan password harus diisi", "error");
+    return;
+  }
+
+  try {
+    const res = await fetch(API_URL + "/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showAlert("loginAlert", data.error || "Login gagal", "error");
       return;
     }
 
-    localStorage.setItem("doctor", JSON.stringify(doctor));
-    showApp();
+    authToken = data.token;
+    localStorage.setItem("session", JSON.stringify(data));
+    showAppByRole(data);
+  } catch (e) {
+    showAlert("loginAlert", "Tidak dapat terhubung ke server", "error");
   }
+}
 
-  function logout() {
-    localStorage.removeItem("doctor");
-    location.reload();
-  }
+function showAppByRole(data) {
+  document.getElementById("loginPage").classList.add("hidden");
 
-  function showApp() {
-    const doctor = JSON.parse(localStorage.getItem("doctor"));
-    if (!doctor) return;
-
-    document.getElementById("loginPage").classList.add("hidden");
+  if (data.role === "admin") {
+    document.getElementById("appPage").classList.add("hidden");
+    document.getElementById("adminPage").classList.remove("hidden");
+    document.getElementById("adminNama").innerText = data.username;
+    loadUsers();
+  } else {
+    document.getElementById("adminPage").classList.add("hidden");
     document.getElementById("appPage").classList.remove("hidden");
-
-    dokterNama.innerText = doctor.nama;
-    dokterRole.innerText = doctor.role;
-
+    document.getElementById("dokterNama").innerText = data.username;
+    document.getElementById("dokterRole").innerText = capitalizeFirst(data.role);
+    document.getElementById("roleBadge").innerHTML = '<i data-lucide="stethoscope"></i>' + capitalizeFirst(data.role);
+    loadPatients();
     loadData();
   }
+  
+  lucide.createIcons();
+}
 
-  async function simpanData() {
-    const data = {
-      nama: nama.value,
-      umur: umur.value,
-      diagnosis: diagnosis.value,
-      tindakan: tindakan.value
-    };
+function capitalizeFirst(str) {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
 
-    await fetch(API_URL, {
+function logout() {
+  localStorage.removeItem("session");
+  authToken = null;
+  location.reload();
+}
+
+function showAlert(elementId, message, type) {
+  const icon = type === "success" ? "check-circle" : "alert-circle";
+  document.getElementById(elementId).innerHTML = 
+    '<div class="alert ' + type + '"><i data-lucide="' + icon + '"></i>' + message + '</div>';
+  lucide.createIcons();
+  setTimeout(function() { document.getElementById(elementId).innerHTML = ""; }, 5000);
+}
+
+function switchTab(tab) {
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t) { t.classList.remove('active'); });
+  
+  if (tab === 'patients') {
+    tabs[0].classList.add('active');
+    document.getElementById('patientsTab').classList.remove('hidden');
+    document.getElementById('recordsTab').classList.add('hidden');
+    loadPatients();
+  } else {
+    tabs[1].classList.add('active');
+    document.getElementById('patientsTab').classList.add('hidden');
+    document.getElementById('recordsTab').classList.remove('hidden');
+    loadPatientsForSelect();
+    loadData();
+  }
+  lucide.createIcons();
+}
+
+async function registerUser() {
+  const username = document.getElementById("regUsername").value;
+  const password = document.getElementById("regPassword").value;
+  const role = document.getElementById("regRole").value;
+
+  if (!username || !password) {
+    showAlert("registerAlert", "Username dan password harus diisi", "error");
+    return;
+  }
+
+  try {
+    const res = await fetch(API_URL + "/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password, role })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showAlert("registerAlert", data.error || "Register gagal", "error");
+      return;
+    }
+
+    showAlert("registerAlert", "User " + data.username + " berhasil dibuat", "success");
+    document.getElementById("regUsername").value = "";
+    document.getElementById("regPassword").value = "";
+    loadUsers();
+  } catch (e) {
+    showAlert("registerAlert", "Tidak dapat terhubung ke server", "error");
+  }
+}
+
+async function loadUsers() {
+  try {
+    const res = await fetch(API_URL + "/auth/users");
+    const users = await res.json();
+
+    const userTable = document.getElementById("userTable");
+    
+    if (users.length === 0) {
+      userTable.innerHTML = '<tr><td colspan="4"><div class="empty-state"><i data-lucide="users"></i><p>Belum ada user</p></div></td></tr>';
+      lucide.createIcons();
+      return;
+    }
+
+    userTable.innerHTML = "";
+    users.forEach(function(u) {
+      const isDefault = u.username === "admin";
+      const badgeClass = u.role === "admin" ? "admin" : "";
+      const badgeIcon = u.role === "admin" ? "crown" : "stethoscope";
+      
+      userTable.innerHTML += 
+        '<tr>' +
+        '<td>' + u.id + '</td>' +
+        '<td>' + u.username + '</td>' +
+        '<td><span class="badge ' + badgeClass + '"><i data-lucide="' + badgeIcon + '"></i>' + capitalizeFirst(u.role) + '</span></td>' +
+        '<td><div class="actions">' +
+        '<button class="sm warning" onclick="openPasswordModal(' + u.id + ', \'' + u.username + '\')"><i data-lucide="key"></i></button>' +
+        (isDefault ? '' : '<button class="sm danger" onclick="deleteUser(' + u.id + ', \'' + u.username + '\')"><i data-lucide="trash-2"></i></button>') +
+        '</div></td>' +
+        '</tr>';
+    });
+    
+    lucide.createIcons();
+  } catch (e) {
+    console.error("Load users error:", e);
+  }
+}
+
+function openPasswordModal(id, username) {
+  selectedUserId = id;
+  document.getElementById("modalUsername").innerText = username;
+  document.getElementById("newPassword").value = "";
+  document.getElementById("confirmPassword").value = "";
+  document.getElementById("passwordAlert").innerHTML = "";
+  document.getElementById("passwordModal").classList.remove("hidden");
+  lucide.createIcons();
+}
+
+function closePasswordModal() {
+  selectedUserId = null;
+  document.getElementById("passwordModal").classList.add("hidden");
+}
+
+async function updatePassword() {
+  const newPass = document.getElementById("newPassword").value;
+  const confirmPass = document.getElementById("confirmPassword").value;
+
+  if (!newPass || !confirmPass) {
+    showAlert("passwordAlert", "Semua field harus diisi", "error");
+    return;
+  }
+
+  if (newPass !== confirmPass) {
+    showAlert("passwordAlert", "Password tidak cocok", "error");
+    return;
+  }
+
+  if (newPass.length < 5) {
+    showAlert("passwordAlert", "Password minimal 5 karakter", "error");
+    return;
+  }
+
+  try {
+    const res = await fetch(API_URL + "/auth/users/" + selectedUserId + "/password", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: newPass })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showAlert("passwordAlert", data.error || "Gagal mengubah password", "error");
+      return;
+    }
+
+    closePasswordModal();
+    showAlert("registerAlert", "Password berhasil diubah", "success");
+  } catch (e) {
+    showAlert("passwordAlert", "Tidak dapat terhubung ke server", "error");
+  }
+}
+
+async function deleteUser(id, username) {
+  if (!confirm("Yakin hapus user " + username + "?")) return;
+
+  try {
+    const res = await fetch(API_URL + "/auth/users/" + id, { method: "DELETE" });
+
+    if (res.ok) {
+      loadUsers();
+    } else {
+      const data = await res.json();
+      alert(data.error || "Gagal menghapus user");
+    }
+  } catch (e) {
+    alert("Tidak dapat terhubung ke server");
+  }
+}
+
+async function loadPatients() {
+  try {
+    const res = await fetch(API_URL + "/patients", {
+      headers: { "Authorization": "Bearer " + authToken }
+    });
+    const patients = await res.json();
+
+    const patientTable = document.getElementById("patientTable");
+    
+    if (!Array.isArray(patients) || patients.length === 0) {
+      patientTable.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i data-lucide="users"></i><p>Belum ada data pasien</p></div></td></tr>';
+      lucide.createIcons();
+      return;
+    }
+
+    patientTable.innerHTML = "";
+    patients.forEach(function(p) {
+      patientTable.innerHTML += 
+        '<tr>' +
+        '<td>' + p.name + '</td>' +
+        '<td>' + (p.age || '-') + '</td>' +
+        '<td>' + (p.gender || '-') + '</td>' +
+        '<td>' + (p.phone || '-') + '</td>' +
+        '<td><div class="actions">' +
+        '<button class="sm warning" onclick="editPatient(' + p.id + ')"><i data-lucide="edit"></i></button>' +
+        '<button class="sm danger" onclick="deletePatient(' + p.id + ', \'' + p.name + '\')"><i data-lucide="trash-2"></i></button>' +
+        '</div></td>' +
+        '</tr>';
+    });
+    
+    lucide.createIcons();
+  } catch (e) {
+    console.error("Load patients error:", e);
+  }
+}
+
+async function loadPatientsForSelect() {
+  try {
+    const res = await fetch(API_URL + "/patients", {
+      headers: { "Authorization": "Bearer " + authToken }
+    });
+    const patients = await res.json();
+
+    const select = document.getElementById("patientSelect");
+    select.innerHTML = '<option value="">-- Pilih Pasien --</option>';
+    
+    if (Array.isArray(patients)) {
+      patients.forEach(function(p) {
+        select.innerHTML += '<option value="' + p.id + '">' + p.name + ' (' + (p.age || '?') + ' tahun)</option>';
+      });
+    }
+  } catch (e) {
+    console.error("Load patients for select error:", e);
+  }
+}
+
+function openPatientModal() {
+  selectedPatientId = null;
+  document.getElementById("patientModalTitle").innerText = "Tambah Pasien";
+  document.getElementById("patientName").value = "";
+  document.getElementById("patientDob").value = "";
+  document.getElementById("patientGender").value = "";
+  document.getElementById("patientPhone").value = "";
+  document.getElementById("patientAddress").value = "";
+  document.getElementById("patientAlert").innerHTML = "";
+  document.getElementById("patientModal").classList.remove("hidden");
+  lucide.createIcons();
+}
+
+function closePatientModal() {
+  selectedPatientId = null;
+  document.getElementById("patientModal").classList.add("hidden");
+}
+
+async function editPatient(id) {
+  try {
+    const res = await fetch(API_URL + "/patients/" + id, {
+      headers: { "Authorization": "Bearer " + authToken }
+    });
+    const patient = await res.json();
+
+    if (!res.ok) {
+      alert("Gagal memuat data pasien");
+      return;
+    }
+
+    selectedPatientId = id;
+    document.getElementById("patientModalTitle").innerText = "Edit Pasien";
+    document.getElementById("patientName").value = patient.name;
+    document.getElementById("patientDob").value = patient.date_of_birth || "";
+    document.getElementById("patientGender").value = patient.gender || "";
+    document.getElementById("patientPhone").value = patient.phone || "";
+    document.getElementById("patientAddress").value = patient.address || "";
+    document.getElementById("patientAlert").innerHTML = "";
+    document.getElementById("patientModal").classList.remove("hidden");
+    lucide.createIcons();
+  } catch (e) {
+    alert("Tidak dapat terhubung ke server");
+  }
+}
+
+async function savePatient() {
+  const name = document.getElementById("patientName").value;
+  const dob = document.getElementById("patientDob").value;
+  const gender = document.getElementById("patientGender").value;
+  const phone = document.getElementById("patientPhone").value;
+  const address = document.getElementById("patientAddress").value;
+
+  if (!name) {
+    showAlert("patientAlert", "Nama pasien harus diisi", "error");
+    return;
+  }
+
+  const data = {
+    name: name,
+    date_of_birth: dob || null,
+    gender: gender || null,
+    phone: phone || null,
+    address: address || null
+  };
+
+  try {
+    const method = selectedPatientId ? "PUT" : "POST";
+    const url = selectedPatientId ? API_URL + "/patients/" + selectedPatientId : API_URL + "/patients";
+    
+    const res = await fetch(url, {
+      method: method,
+      headers: { 
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + authToken
+      },
       body: JSON.stringify(data)
     });
 
-    loadData();
+    const result = await res.json();
+
+    if (!res.ok) {
+      showAlert("patientAlert", result.error || "Gagal menyimpan data", "error");
+      return;
+    }
+
+    closePatientModal();
+    loadPatients();
+    loadPatientsForSelect();
+    alert(selectedPatientId ? "Data pasien berhasil diupdate" : "Pasien berhasil ditambahkan");
+  } catch (e) {
+    showAlert("patientAlert", "Tidak dapat terhubung ke server", "error");
+  }
+}
+
+async function deletePatient(id, name) {
+  if (!confirm("Yakin hapus data pasien " + name + "?\nSemua rekam medis pasien ini akan ikut terhapus.")) return;
+
+  try {
+    const res = await fetch(API_URL + "/patients/" + id, {
+      method: "DELETE",
+      headers: { "Authorization": "Bearer " + authToken }
+    });
+
+    if (res.ok) {
+      loadPatients();
+      loadPatientsForSelect();
+    } else {
+      const data = await res.json();
+      alert(data.error || "Gagal menghapus pasien");
+    }
+  } catch (e) {
+    alert("Tidak dapat terhubung ke server");
+  }
+}
+
+async function simpanData() {
+  const patientId = document.getElementById("patientSelect").value;
+  const diagnosisVal = document.getElementById("diagnosis").value;
+  const tindakanVal = document.getElementById("tindakan").value;
+
+  if (!patientId) {
+    alert("Pilih pasien terlebih dahulu!");
+    return;
   }
 
-  async function loadData() {
-    const res = await fetch(API_URL);
+  if (!diagnosisVal) {
+    alert("Diagnosis harus diisi!");
+    return;
+  }
+
+  const data = {
+    patient_id: parseInt(patientId),
+    visit_time: new Date().toISOString(),
+    notes: tindakanVal || "",
+    diagnoses: [{ code: "DX001", description: diagnosisVal }],
+    treatments: [{ description: tindakanVal || "-" }],
+    prescriptions: []
+  };
+
+  try {
+    const res = await fetch(API_URL + "/medical-records", {
+      method: "POST",
+      headers: { 
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + authToken
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (res.ok) {
+      alert("Data berhasil disimpan!");
+      document.getElementById("patientSelect").value = "";
+      document.getElementById("diagnosis").value = "";
+      document.getElementById("tindakan").value = "";
+      loadData();
+    } else {
+      const err = await res.json();
+      alert("Error: " + (err.error || "Gagal menyimpan"));
+    }
+  } catch (e) {
+    alert("Tidak dapat terhubung ke server");
+  }
+}
+
+async function loadData() {
+  try {
+    const res = await fetch(API_URL + "/medical-records", {
+      headers: { "Authorization": "Bearer " + authToken }
+    });
     const data = await res.json();
+    const dataTable = document.getElementById("dataTable");
+
+    if (!Array.isArray(data) || data.length === 0) {
+      dataTable.innerHTML = '<tr><td colspan="4"><div class="empty-state"><i data-lucide="clipboard"></i><p>Belum ada data rekam medis</p></div></td></tr>';
+      lucide.createIcons();
+      return;
+    }
 
     dataTable.innerHTML = "";
-    data.forEach(d => {
-      dataTable.innerHTML += `
-        <tr>
-          <td>${d.nama}</td>
-          <td>${d.umur}</td>
-          <td>${d.diagnosis}</td>
-          <td>${d.tindakan}</td>
-        </tr>`;
-    });
-  }
+    data.forEach(function(d) {
+      const patientName = d.patient_name || "-";
+      const visitDate = d.visit_time ? new Date(d.visit_time).toLocaleString('id-ID', { 
+        year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' 
+      }) : "-";
+      const diagnosis = d.diagnoses && d.diagnoses[0] ? d.diagnoses[0].description : "-";
+      const treatment = d.treatments && d.treatments[0] ? d.treatments[0].description : "-";
 
-  if (localStorage.getItem("doctor")) showApp();
+      dataTable.innerHTML += 
+        '<tr>' +
+        '<td>' + patientName + '</td>' +
+        '<td>' + visitDate + '</td>' +
+        '<td>' + diagnosis + '</td>' +
+        '<td>' + treatment + '</td>' +
+        '</tr>';
+    });
+    
+    lucide.createIcons();
+  } catch (e) {
+    document.getElementById("dataTable").innerHTML = 
+      '<tr><td colspan="4"><div class="empty-state"><i data-lucide="alert-triangle"></i><p>Gagal memuat data</p></div></td></tr>';
+    lucide.createIcons();
+  }
+}
 </script>
 
 </body>
